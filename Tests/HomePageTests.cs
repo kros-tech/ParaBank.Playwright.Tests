@@ -58,14 +58,11 @@ public class HomePageTests : BaseTest
             "invalid-password");
 
         await Expect(HomePage.ErrorMessageLocator)
-            .ToContainTextAsync("error.");
+            .ToContainTextAsync("The username and password could not be verified.");
 
         await Expect(
                 HomePage.ErrorMessageLocator,
                 "An error should appear after an invalid login.")
             .ToBeVisibleAsync();
-
-        //await Expect(HomePage.ErrorMessageLocator)
-        //    .ToContainTextAsync("The username and password could not be verified.");
     }
 }
